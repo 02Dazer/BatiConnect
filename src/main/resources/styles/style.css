@@ -1,0 +1,239 @@
+/* =============================================================================
+   STYLE GLOBAL ET TYPOGRAPHIE
+   ============================================================================= */
+.root {
+    -fx-font-family: 'Segoe UI', sans-serif;
+    -fx-background-color: #f4f6f8; /* Fond gris très clair comme sur les screens */
+}
+
+/* Titres principaux (ex: "BatiConnect - Gérant") */
+.page-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+    -fx-padding: 20 0 20 30;
+}
+
+/* Sous-titres de section (ex: "Gestion des Projets") */
+.section-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #34495e;
+    -fx-padding: 10 0 20 0;
+}
+
+/* =============================================================================
+   BARRE DE NAVIGATION (HEADER)
+   ============================================================================= */
+.header-main {
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 10, 0, 0, 2);
+    -fx-padding: 15 30;
+    -fx-alignment: center-left;
+}
+
+.app-logo-text {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.nav-bar {
+    -fx-background-color: white;
+    -fx-padding: 0 20;
+    -fx-spacing: 20;
+    -fx-alignment: center-left;
+}
+
+/* Boutons de navigation (Tableau de bord, Projets, etc.) */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #555555;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 10 15;
+    -fx-border-width: 0 0 2 0;
+    -fx-border-color: transparent;
+}
+
+.nav-button:hover {
+    -fx-text-fill: #2c3e50;
+    -fx-background-color: #f8f9fa;
+}
+
+/* État actif (souligné ou gras) */
+.nav-button:selected, .nav-button.active {
+    -fx-text-fill: #2c3e50;
+    -fx-border-color: #2c3e50; /* Soulignement noir/gris foncé */
+    -fx-font-weight: bold;
+}
+
+/* Bouton Déconnexion (Rouge léger au survol) */
+.logout-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e74c3c;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 8 15;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.logout-button:hover {
+    -fx-background-color: rgba(231, 76, 60, 0.1);
+}
+
+/* =============================================================================
+   CARTES (DASHBOARD & INFO)
+   ============================================================================= */
+/* Le conteneur blanc avec ombre douce (ex: les cartes de stats "Matériaux en Stock") */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 8, 0, 0, 2);
+    -fx-padding: 20;
+}
+
+/* Le chiffre dans la carte (ex: "2", "0") */
+.card-value {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+/* Couleurs spécifiques pour les chiffres (Orange, Vert, Bleu) */
+.value-orange { -fx-text-fill: #e67e22; }
+.value-green  { -fx-text-fill: #27ae60; }
+.value-blue   { -fx-text-fill: #2980b9; }
+
+/* Le label descriptif dans la carte (ex: "Matériaux en Stock") */
+.card-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #7f8c8d;
+}
+
+/* =============================================================================
+   BOUTONS D'ACTION (Vert, Gris)
+   ============================================================================= */
+/* Bouton Vert principal (ex: "Ajouter un Projet", "S'inscrire", "Commencer") */
+.btn-primary {
+    -fx-background-color: #27ae60; /* Vert BatiConnect */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 5;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #219150;
+}
+
+/* Bouton Gris (ex: "Retour") */
+.btn-secondary {
+    -fx-background-color: #95a5a6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 5;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #7f8c8d;
+}
+
+/* Bouton Bleu Foncé (ex: "Se connecter", "Commencer" sur l'accueil) */
+.btn-dark {
+    -fx-background-color: #2c3e50;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 20; /* Plus arrondi pour l'accueil */
+    -fx-padding: 12 30;
+    -fx-cursor: hand;
+}
+
+.btn-dark:hover {
+    -fx-background-color: #1a252f;
+}
+
+/* =============================================================================
+   FORMULAIRES (LOGIN, INSCRIPTION)
+   ============================================================================= */
+.form-container {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 15, 0, 0, 5);
+    -fx-padding: 40;
+    -fx-max-width: 500;
+}
+
+.form-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+    -fx-padding: 0 0 5 0;
+}
+
+.text-field, .password-field, .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 8;
+    -fx-font-size: 14px;
+}
+
+.text-field:focused, .password-field:focused, .combo-box:focused {
+    -fx-border-color: #3498db; /* Bordure bleue au focus */
+    -fx-background-color: white;
+}
+
+.combo-box-base {
+    -fx-background-color: transparent;
+}
+
+/* =============================================================================
+   TABLEAUX (TableView)
+   ============================================================================= */
+.table-view {
+    -fx-background-color: white;
+    -fx-table-cell-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 1);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #ecf0f1;
+    -fx-background-insets: 0 0 1 0; /* Ligne de séparation */
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 40px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7f8c8d;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #ecf0f1 transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #fcfcfc;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #e8f6f3; /* Vert très clair pour la sélection */
+}
+
+.table-cell {
+    -fx-text-fill: #2c3e50;
+    -fx-alignment: CENTER-LEFT;
+    -fx-font-size: 14px;
+    -fx-padding: 10;
+}

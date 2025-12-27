@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.TextAlignment?>
+
+<VBox alignment="CENTER" spacing="40.0"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.baticonnect.controllers.AccueilController">
+    <padding>
+        <Insets bottom="40.0" left="60.0" right="60.0" top="60.0"/>
+    </padding>
+    <style>
+        <![CDATA[
+        -fx-background-color: white;
+    ]]>
+    </style>
+
+    <!-- Partie supérieure : Logo et titre -->
+    <VBox alignment="CENTER" spacing="20.0">
+        <Label text="BatiConnect">
+            <font>
+                <Font name="System Bold" size="48.0"/>
+            </font>
+            <style>
+                <![CDATA[
+                    -fx-text-fill: black;
+                ]]>
+            </style>
+        </Label>
+        <ImageView fx:id="logoImage"
+                   fitHeight="120.0"
+                   fitWidth="120.0"
+                   pickOnBounds="true"
+                   preserveRatio="true">
+            <image>
+                <Image url="@/images/logo.png"/>
+            </image>
+        </ImageView>
+        <Button fx:id="startButton" text="COMMENCER"
+                onAction="#handleStartButton"
+                mnemonicParsing="false"
+                />
+    </VBox>
+
+    <!-- Partie inférieure : 4 conteneurs -->
+    <HBox alignment="CENTER" spacing="20" style="-fx-padding: 20 0 0 0;">
+        <!-- Conteneur 1 : Rôles -->
+        <VBox alignment="CENTER" spacing="8"
+              style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10; -fx-min-width: 150;">
+            <Label text="3" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <Label text="Rôles" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d; -fx-text-alignment: center;"
+                   wrapText="true" textAlignment="CENTER"/>
+        </VBox>
+
+        <!-- Conteneur 2 : Temps réel -->
+        <VBox alignment="CENTER" spacing="8"
+              style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10; -fx-min-width: 150;">
+            <Label text="100%" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <Label text="Temps réel" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d; -fx-text-alignment: center;"
+                   wrapText="true" textAlignment="CENTER"/>
+        </VBox>
+
+        <!-- Conteneur 3 : Disponible -->
+        <VBox alignment="CENTER" spacing="8"
+              style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10; -fx-min-width: 150;">
+            <Label text="24h/7j" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <Label text="Disponible" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d; -fx-text-alignment: center;"
+                   wrapText="true" textAlignment="CENTER"/>
+        </VBox>
+
+        <!-- Conteneur 4 : Maroc -->
+        <VBox alignment="CENTER" spacing="8"
+              style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10; -fx-min-width: 150;">
+            <Label text="MA" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <Label text="Maroc" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d; -fx-text-alignment: center;"
+                   wrapText="true" textAlignment="CENTER"/>
+        </VBox>
+    </HBox>
+</VBox>

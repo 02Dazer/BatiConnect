@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.baticonnect.controllers.ParametresController"
+            style="-fx-background-color: #f8f9fa;">
+
+    <!-- En-tête -->
+    <top>
+        <VBox spacing="0" style="-fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 3);">
+            <!-- Barre de navigation -->
+            <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-padding: 15 25;">
+                <!-- Bouton Retour -->
+                <Button fx:id="btnRetour"
+                        style="-fx-background-color: transparent; -fx-text-fill: #3498db;
+                               -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 8 15;
+                               -fx-cursor: hand; -fx-border-color: #3498db; -fx-border-width: 1;
+                               -fx-border-radius: 5;"/>
+
+                <!-- Titre -->
+                <VBox spacing="2">
+                    <Label fx:id="titleLabel"
+                           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Label fx:id="subtitleLabel"
+                           style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Indicateur de rôle -->
+                <Label fx:id="roleLabel"
+                       style="-fx-background-color: #ecf0f1; -fx-text-fill: #2c3e50;
+                              -fx-padding: 5 15; -fx-background-radius: 20;
+                              -fx-font-size: 12px; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Contenu principal -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-padding: 20;">
+            <VBox spacing="25" style="-fx-padding: 20; -fx-max-width: 800;" alignment="TOP_CENTER">
+
+                <!-- Section Photo de profil -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 10;
+                      -fx-padding: 25; ">
+
+                    <Label fx:id="profileSectionLabel"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                    <HBox spacing="30" alignment="CENTER">
+                        <!-- Photo actuelle -->
+                        <VBox spacing="10" alignment="CENTER">
+                            <StackPane>
+                                <!-- Cercle de fond pour l'image -->
+
+
+                                <!-- Image de profil -->
+                                <ImageView fx:id="profileImageView" fitHeight="250" fitWidth="250" >
+                                    <clip>
+                                        <Circle radius="80" centerX="120" centerY="90"/>                                    </clip>
+                                </ImageView>
+
+                                <!-- Indicateur de chargement (caché par défaut) -->
+                                <ProgressIndicator fx:id="imageLoadingIndicator" visible="false"
+                                                   prefWidth="40" prefHeight="40"
+                                                   style="-fx-progress-color: #3498db;"/>
+                            </StackPane>
+
+                        </VBox>
+
+                        <!-- Contrôles de l'image -->
+                        <VBox spacing="10" style="-fx-min-width: 250;">
+                            <Label fx:id="modifyPhotoLabel"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                            <Label fx:id="formatsLabel"
+                                   style="-fx-text-fill: #95a5a6; -fx-font-size: 11px;"/>
+
+                            <VBox spacing="8">
+                                <Button fx:id="btnChangerPhoto"
+                                        style="-fx-background-color: #3498db; -fx-text-fill: white;
+                                               -fx-font-weight: bold; -fx-padding: 10 15;
+                                               -fx-background-radius: 5; -fx-cursor: hand;"/>
+
+                                <Button fx:id="btnSupprimerPhoto"
+                                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                                               -fx-font-weight: bold; -fx-padding: 10 15;
+                                               -fx-background-radius: 5; -fx-cursor: hand;"/>
+
+                                <Button fx:id="btnPhotoDefaut"
+                                        style="-fx-background-color: #95a5a6; -fx-text-fill: white;
+                                               -fx-font-weight: bold; -fx-padding: 10 15;
+                                               -fx-background-radius: 5; -fx-cursor: hand;"/>
+                            </VBox>
+
+                            <Label fx:id="imageStatusLabel"
+                                   style="-fx-text-fill: #27ae60; -fx-font-size: 12px;"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Section Informations personnelles -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 10;
+                      -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                    <Label fx:id="personalInfoLabel"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                    <GridPane hgap="20" vgap="15">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <!-- Nom -->
+                        <Label fx:id="nomLabel" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <TextField fx:id="nomField"
+                                   style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-padding: 10;
+                                          -fx-border-color: #bdc3c7; -fx-border-width: 1;"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+
+                        <!-- Prénom -->
+                        <Label fx:id="prenomLabel" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <TextField fx:id="prenomField"
+                                   style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-padding: 10;
+                                          -fx-border-color: #bdc3c7; -fx-border-width: 1;"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                        <!-- Email -->
+                        <Label fx:id="emailLabel" GridPane.columnIndex="0" GridPane.rowIndex="2"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <TextField fx:id="emailField" editable="false"
+                                   style="-fx-background-color: #f8f9fa; -fx-background-radius: 5;
+                                          -fx-border-radius: 5; -fx-padding: 10;
+                                          -fx-border-color: #bdc3c7; -fx-border-width: 1;"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+
+                        <!-- Téléphone -->
+                        <Label fx:id="telephoneLabel" GridPane.columnIndex="1" GridPane.rowIndex="2"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <TextField fx:id="telephoneField"
+                                   style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-padding: 10;
+                                          -fx-border-color: #bdc3c7; -fx-border-width: 1;"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                        <!-- Rôle (non modifiable) -->
+                        <Label fx:id="roleLabelTitle" GridPane.columnIndex="0" GridPane.rowIndex="4"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <TextField fx:id="roleField" editable="false"
+                                   style="-fx-background-color: #f8f9fa; -fx-background-radius: 5;
+                                          -fx-border-radius: 5; -fx-padding: 10;
+                                          -fx-border-color: #bdc3c7; -fx-border-width: 1;"
+                                   GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+
+                        <!-- Adresse -->
+                        <Label fx:id="adresseLabel" GridPane.columnIndex="1" GridPane.rowIndex="4"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <TextField fx:id="adresseField"
+                                   style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-padding: 10;
+                                          -fx-border-color: #bdc3c7; -fx-border-width: 1;"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                    </GridPane>
+
+                    <Button fx:id="btnSauvegarderInfos"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;
+                             -fx-padding: 12 25; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-size: 14px;"
+                    />
+                </VBox>
+
+                <!-- Section Sécurité -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 10;
+                      -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                    <Label fx:id="securitySectionLabel"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                    <VBox spacing="20">
+                        <!-- Changement de mot de passe -->
+                        <VBox spacing="10">
+                            <Label fx:id="changePasswordLabel"
+                                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                            <GridPane hgap="15" vgap="10">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="50"/>
+                                    <ColumnConstraints percentWidth="50"/>
+                                </columnConstraints>
+
+                                <!-- Ancien mot de passe -->
+                                <Label fx:id="currentPasswordLabel" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                                       style="-fx-font-size: 14px; -fx-text-fill: #2c3e50;"/>
+                                <PasswordField fx:id="oldPasswordField"
+                                               style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-padding: 10;
+                                                      -fx-border-color: #bdc3c7; -fx-border-width: 1;"
+                                               GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+
+                                <!-- Nouveau mot de passe -->
+                                <Label fx:id="newPasswordLabel" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                       style="-fx-font-size: 14px; -fx-text-fill: #2c3e50;"/>
+                                <PasswordField fx:id="newPasswordField"
+                                               style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-padding: 10;
+                                                      -fx-border-color: #bdc3c7; -fx-border-width: 1;"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            </GridPane>
+
+                            <Button fx:id="btnChangerPassword"
+                                    style="-fx-background-color: #2c3e50; -fx-text-fill: white;
+                                           -fx-font-weight: bold; -fx-padding: 10 20;
+                                           -fx-background-radius: 5; -fx-cursor: hand;"/>
+
+                            <Label fx:id="passwordChangeInfoLabel"
+                                   style="-fx-text-fill: #95a5a6; -fx-font-size: 11px; -fx-wrap-text: true;"/>
+                        </VBox>
+
+                        <!-- Dernière connexion -->
+                        <HBox spacing="15" alignment="CENTER_LEFT"
+                              style="-fx-padding: 15; -fx-background-color: #f8f9fa; -fx-background-radius: 5;">
+                            <Label fx:id="lastLoginTextLabel"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                            <Label fx:id="lastLoginLabel"
+                                   style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+                <!-- Section Langue -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 10;
+                      -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                    <Label fx:id="languageSectionLabel"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                    <Label fx:id="chooseLanguageLabel"
+                           style="-fx-text-fill: #7f8c8d; -fx-font-size: 14px;"/>
+
+                    <HBox spacing="20" alignment="CENTER">
+                        <Button fx:id="btnFrench"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white;
+                                       -fx-font-weight: bold; -fx-padding: 12 25;
+                                       -fx-background-radius: 5; -fx-cursor: hand; -fx-font-size: 14px;
+                                       -fx-min-width: 120;"/>
+
+                        <Button fx:id="btnEnglish"
+                                style="-fx-background-color: #2c3e50; -fx-text-fill: white;
+                                       -fx-font-weight: bold; -fx-padding: 12 25;
+                                       -fx-background-radius: 5; -fx-cursor: hand; -fx-font-size: 14px;
+                                       -fx-min-width: 120;"/>
+
+                        <Button fx:id="btnArabic"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white;
+                                       -fx-font-weight: bold; -fx-padding: 12 25;
+                                       -fx-background-radius: 5; -fx-cursor: hand; -fx-font-size: 14px;
+                                       -fx-min-width: 120;"/>
+                    </HBox>
+
+                    <Label fx:id="languageSaveNoticeLabel"
+                           style="-fx-text-fill: #95a5a6; -fx-font-size: 11px; -fx-wrap-text: true;"/>
+                </VBox>
+
+                <!-- Ajouter cette section après la section Langue et avant la section Notifications -->
+
+                <!-- Section Thème -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 10;
+      -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                    <Label fx:id="themeSectionLabel"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                    <Label fx:id="chooseThemeLabel"
+                           style="-fx-text-fill: #7f8c8d; -fx-font-size: 14px;"/>
+
+                    <HBox spacing="20" alignment="CENTER">
+                        <!-- Thème Clair -->
+                        <VBox alignment="CENTER" spacing="8"
+                              style="-fx-padding: 15; -fx-background-color: #f8f9fa; -fx-background-radius: 8;
+                     -fx-border-color: #e0e0e0; -fx-border-width: 2; -fx-cursor: hand;"
+                              onMouseClicked="#handleThemeClair">
+                            <Label text="☀ " style="-fx-font-size: 24px;"/>
+                            <Label fx:id="themeClairLabel"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                            <Label fx:id="themeClairDescLabel"
+                                   style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px; -fx-wrap-text: true;"/>
+                        </VBox>
+
+                        <!-- Thème Sombre -->
+                        <VBox alignment="CENTER" spacing="8"
+                              style="-fx-padding: 15; -fx-background-color: #2c3e50; -fx-background-radius: 8;
+                     -fx-border-color: #34495e; -fx-border-width: 2; -fx-cursor: hand;"
+                              onMouseClicked="#handleThemeSombre">
+                            <Label text="🌙" style="-fx-font-size: 24px; -fx-text-fill: white;"/>
+                            <Label fx:id="themeSombreLabel"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                            <Label fx:id="themeSombreDescLabel"
+                                   style="-fx-text-fill: #bdc3c7; -fx-font-size: 12px; -fx-wrap-text: true;"/>
+                        </VBox>
+
+                        <!-- Thème Auto -->
+                        <VBox alignment="CENTER" spacing="8"
+                              style="-fx-padding: 15; -fx-background-color: #f8f9fa; -fx-background-radius: 8;
+                     -fx-border-color: #e0e0e0; -fx-border-width: 2; -fx-cursor: hand;"
+                              onMouseClicked="#handleThemeAuto">
+                            <Label text="⚙ " style="-fx-font-size: 24px;"/>
+                            <Label fx:id="themeAutoLabel"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                            <Label fx:id="themeAutoDescLabel"
+                                   style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px; -fx-wrap-text: true;"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label fx:id="themeSaveNoticeLabel"
+                           style="-fx-text-fill: #95a5a6; -fx-font-size: 11px; -fx-wrap-text: true;"/>
+                </VBox>
+
+
+                <!-- Section Notifications (optionnel) -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 10;
+                      -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+
+                    <Label fx:id="notificationSectionLabel"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                    <VBox spacing="10">
+                        <CheckBox fx:id="cbNotificationsEmail"/>
+                        <CheckBox fx:id="cbNotificationsSMS"/>
+                        <CheckBox fx:id="cbNotificationsProjets"/>
+                        <CheckBox fx:id="cbNotificationsMessages"/>
+                    </VBox>
+
+                    <Button fx:id="btnSauvegarderNotifs"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-padding: 10 20;
+                                   -fx-background-radius: 5; -fx-cursor: hand;"
+                    />
+                </VBox>
+
+                <!-- Section Actions -->
+                <VBox spacing="10" style="-fx-padding: 20 0;">
+                    <Button fx:id="btnExporterDonnees"
+                            style="-fx-background-color: #f39c12; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-padding: 12 25;
+                                   -fx-background-radius: 5; -fx-cursor: hand; -fx-font-size: 14px;"/>
+
+                    <Button fx:id="btnSupprimerCompte"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-padding: 12 25;
+                                   -fx-background-radius: 5; -fx-cursor: hand; -fx-font-size: 14px;"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- Pied de page -->
+    <bottom>
+        <HBox alignment="CENTER" style="-fx-background-color: #2c3e50; -fx-padding: 15;">
+            <Label fx:id="copyrightLabel"
+                   style="-fx-text-fill: #ecf0f1; -fx-font-size: 12px;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

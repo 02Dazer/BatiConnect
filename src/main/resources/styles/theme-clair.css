@@ -1,0 +1,185 @@
+/* Thème Clair - Pour toute l'application */
+
+/* Fond principal */
+.root {
+    -fx-background-color: #f8f9fa;
+}
+
+/* Texte général */
+Label {
+    -fx-text-fill: #2c3e50;
+}
+
+/* En-tête */
+.header-box {
+    -fx-background-color: #2c3e50;
+}
+
+/* Navigation */
+.navigation-bar {
+    -fx-background-color: #2c3e50;
+}
+
+.navigation-button {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.navigation-button-active {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+/* Conteneurs et cartes */
+.card-container, .kpi-card, .projet-card, .rapport-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);
+    -fx-padding: 20;
+}
+
+/* Boutons */
+.button {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #2980b9;
+}
+
+.button-success {
+    -fx-background-color: #27ae60;
+}
+
+.button-danger {
+    -fx-background-color: #e74c3c;
+}
+
+.button-secondary {
+    -fx-background-color: #95a5a6;
+}
+
+/* Champs de formulaire */
+.text-field, .text-area, .combo-box, .date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 5;
+    -fx-text-fill: #2c3e50;
+    -fx-prompt-text-fill: #7f8c8d;
+}
+
+.text-field:focused, .text-area:focused {
+    -fx-border-color: #3498db;
+}
+
+/* Tableau de bord spécifique */
+.tableau-bord-title {
+    -fx-text-fill: #2c3e50;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.kpi-title {
+    -fx-text-fill: #7f8c8d;
+    -fx-font-size: 16px;
+}
+
+.kpi-value {
+    -fx-text-fill: #2c3e50;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+.kpi-subtitle {
+    -fx-text-fill: #95a5a6;
+    -fx-font-size: 12px;
+}
+
+/* Graphiques */
+.graphique-container {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-padding: 20;
+}
+
+.progress-bar .bar {
+    -fx-background-color: #3498db;
+    -fx-background-radius: 5;
+}
+
+.progress-bar .track {
+    -fx-background-color: #ecf0f1;
+    -fx-background-radius: 5;
+}
+
+/* Pied de page */
+.footer {
+    -fx-background-color: #2c3e50;
+    -fx-text-fill: #95a5a6;
+}
+
+/* ScrollPane */
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .track {
+    -fx-background-color: #ecf0f1;
+    -fx-border-color: transparent;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #bdc3c7;
+    -fx-background-radius: 5;
+}
+
+/* Séparateurs */
+.separator .line {
+    -fx-border-color: #ecf0f1;
+    -fx-border-width: 1;
+}
+
+/* Images */
+.image-view {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);
+}
+
+/* Alertes et messages */
+.alert {
+    -fx-background-color: white;
+}
+
+/* Section titres */
+.section-title {
+    -fx-text-fill: #2c3e50;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* Grilles */
+.grid-pane {
+    -fx-background-color: transparent;
+}
+
+/* HBox et VBox avec fond */
+.hbox-with-bg, .vbox-with-bg {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-padding: 20;
+}

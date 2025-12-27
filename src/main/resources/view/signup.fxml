@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="20"
+      xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.baticonnect.controllers.SignupController"
+      stylesheets="@/styles/style.css">
+
+    <padding>
+        <Insets bottom="40.0" left="60.0" right="60.0" top="40.0"/>
+    </padding>
+
+    <style>
+        -fx-background-color: linear-gradient(to bottom right, #2c3e50, #3498db);
+    </style>
+
+    <VBox alignment="CENTER" spacing="10">
+        <ImageView fitHeight="70.0" fitWidth="70.0" preserveRatio="true">
+            <image>
+                <Image url="@/images/logo.png"/>
+            </image>
+        </ImageView>
+        <Label style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;" text="Création de compte" />
+    </VBox>
+
+    <VBox alignment="CENTER" spacing="15" styleClass="form-container">
+
+        <HBox spacing="15">
+            <VBox spacing="5">
+                <Label text="Nom" styleClass="form-label"/>
+                <TextField fx:id="nomField" promptText="Nom"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Prénom" styleClass="form-label"/>
+                <TextField fx:id="prenomField" promptText="Prénom"/>
+            </VBox>
+        </HBox>
+
+        <VBox spacing="5">
+            <Label text="Email" styleClass="form-label"/>
+            <TextField fx:id="emailField" promptText="exemple@email.com" prefWidth="350"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Téléphone" styleClass="form-label"/>
+            <TextField fx:id="telephoneField" promptText="06..." prefWidth="350"/>
+        </VBox>
+
+        <HBox spacing="15">
+            <VBox spacing="5">
+                <Label text="Mot de passe" styleClass="form-label"/>
+                <PasswordField fx:id="passwordField" promptText="********"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Confirmation" styleClass="form-label"/>
+                <PasswordField fx:id="confirmPasswordField" promptText="********"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="15">
+            <VBox spacing="5">
+                <Label text="Rôle" styleClass="form-label"/>
+                <ComboBox fx:id="roleComboBox" promptText="Choisir..." prefWidth="165"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Adresse" styleClass="form-label"/>
+                <TextField fx:id="adresseField" promptText="Ville, Quartier" prefWidth="165"/>
+            </VBox>
+        </HBox>
+
+        <HBox alignment="CENTER" spacing="20" style="-fx-padding: 20 0 0 0;">
+            <Button fx:id="inscrireButton" onAction="#handleSignup" text="S'inscrire"
+                    styleClass="btn-primary"/>
+
+            <Button fx:id="retourButton" onAction="#handleRetour" text="Retour"
+                    styleClass="btn-secondary"/>
+        </HBox>
+
+        <Label fx:id="messageLabel" style="-fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
+        <Label fx:id="errorLabel" style="-fx-text-fill: #e74c3c;"/>
+
+    </VBox>
+</VBox>

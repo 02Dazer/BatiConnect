@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.baticonnect.controllers.GerantController"
+            style="-fx-background-color: #f6f6f6;">
+
+    <top>
+        <VBox spacing="0">
+            <!-- En-tête principal -->
+            <VBox fx:id="headerBox" spacing="10" style="-fx-background-color: #2c3e50; -fx-padding: 20;">
+                <Label fx:id="appTitle" text="BatiConnect" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                <Label fx:id="dashboardTitle" text="Tableau de bord Gérant" style="-fx-text-fill: white; -fx-font-size: 18px;"/>
+            </VBox>
+
+            <!-- Navigation avec les 3 onglets -->
+            <HBox fx:id="navigationBar" spacing="0" style="-fx-background-color: #34495e;">
+                <Button fx:id="btnTableauBord" text="Tableau de bord "
+                        onAction="#handleTableauBord"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 15 30; -fx-border-width: 0; -fx-cursor: hand;"
+                        HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="btnProjets" text="Projets"
+                        onAction="#handleProjets"
+                        style="-fx-background-color: #34495e; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 15 30; -fx-border-width: 0; -fx-cursor: hand;"
+                        HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="btnRapports" text="Rapports"
+                        onAction="#handleRapports"
+                        style="-fx-background-color: #34495e; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 15 30; -fx-border-width: 0; -fx-cursor: hand;"
+                        HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <!-- Conteneur pour les différentes vues -->
+        <StackPane fx:id="contentArea">
+            <!-- Vue par défaut : Tableau de bord -->
+            <VBox fx:id="tableauBordContent" spacing="15" style="-fx-padding: 20;">
+                <Label text="Tableau de Bord " style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Label text="Ici vous trouverez une vue d'ensemble de tous vos projets et indicateurs clés."
+                       style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+                <!-- Ajoutez ici le contenu spécifique du tableau de bord -->
+                <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white; -fx-border-color: #bdc3c7; -fx-border-radius: 5;">
+                    <Label text="Statistiques rapides:" style="-fx-font-weight: bold;"/>
+                    <Label text="• Projets en cours: 12"/>
+                    <Label text="• Projets terminés: 45"/>
+                    <Label text="• Projets en retard: 3"/>
+                </VBox>
+            </VBox>
+
+            <!-- Vue Projets (cachée par défaut) -->
+            <VBox fx:id="projetsContent" visible="false" spacing="15" style="-fx-padding: 20;">
+                <Label text="Gestion des Projets" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Label text="Gérez tous vos projets en détail."
+                       style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+                <!-- Ajoutez ici le contenu spécifique des projets -->
+                <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white; -fx-border-color: #bdc3c7; -fx-border-radius: 5;">
+                    <Label text="Liste des projets:" style="-fx-font-weight: bold;"/>
+                    <Label text="• Projet Résidence Les Cèdres - En cours"/>
+                    <Label text="• Projet Centre Commercial - Planification"/>
+                    <Label text="• Projet Rénovation École - Terminé"/>
+                </VBox>
+            </VBox>
+
+            <!-- Vue Rapports (cachée par défaut) -->
+            <VBox fx:id="rapportsContent" visible="false" spacing="15" style="-fx-padding: 20;">
+                <Label text="Rapports et Analyse" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Label text="Consultez et générez vos rapports détaillés."
+                       style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+                <!-- Ajoutez ici le contenu spécifique des rapports -->
+                <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white; -fx-border-color: #bdc3c7; -fx-border-radius: 5;">
+                    <Label text="Rapports disponibles:" style="-fx-font-weight: bold;"/>
+                    <Label text="• Rapport financier mensuel"/>
+                    <Label text="• Rapport d'avancement des projets"/>
+                    <Label text="• Rapport de productivité des équipes"/>
+                </VBox>
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>

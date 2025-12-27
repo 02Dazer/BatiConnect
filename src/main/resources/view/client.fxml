@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.baticonnect.controllers.ClientController"
+            stylesheets="@/styles/style.css">
+
+    <top>
+        <VBox spacing="0">
+            <VBox spacing="10" styleClass="header-main">
+                <HBox alignment="CENTER_LEFT" spacing="20">
+                    <Label text="BatiConnect" styleClass="app-logo-text"/>
+                    <Label fx:id="lblUsername" text="Espace Client" style="-fx-text-fill: #7f8c8d; -fx-font-size: 16px;"/>
+                    <HBox HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnDeconnexion" text="Déconnexion" onAction="#handleDeconnexion"
+                            styleClass="logout-button"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="30" style="-fx-padding: 40;" alignment="TOP_CENTER">
+
+            <VBox spacing="15" maxWidth="800" styleClass="card">
+                <Label text="État d'avancement de votre projet" styleClass="section-title"/>
+                <HBox spacing="20" alignment="CENTER_LEFT">
+                    <Label fx:id="lblNomProjet" text="Chargement..." style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    <Label fx:id="lblStatutProjet" text="En cours" style="-fx-text-fill: #f39c12; -fx-font-weight: bold; -fx-background-color: #fdf2e9; -fx-padding: 5 10; -fx-background-radius: 15;"/>
+                </HBox>
+                <VBox spacing="5">
+                    <ProgressBar fx:id="progressProjet" progress="0.0" maxWidth="Infinity" style="-fx-accent: #27ae60; -fx-pref-height: 20;"/>
+                    <Label fx:id="lblPourcentage" text="0%" style="-fx-text-fill: #7f8c8d; -fx-alignment: CENTER_RIGHT;" maxWidth="Infinity"/>
+                </VBox>
+            </VBox>
+
+            <VBox spacing="15" maxWidth="800" styleClass="card">
+                <Label text="Contacter le Gérant" styleClass="section-title"/>
+                <Label text="Projet concerné :" style="-fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+                <ComboBox fx:id="cmbProject" promptText="Sélectionnez un projet..." maxWidth="Infinity"/>
+
+                <Label text="Votre Message :" style="-fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+                <TextArea fx:id="txtMessage" promptText="Écrivez votre message ici..." prefHeight="150" wrapText="true"/>
+
+                <Button fx:id="btnSendMessage" text="Envoyer le message" onAction="#handleSendMessage"
+                        maxWidth="Infinity" styleClass="btn-primary"/>
+            </VBox>
+
+        </VBox>
+    </center>
+</BorderPane>
